@@ -1,0 +1,234 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --accent-1: #00ff88;
+    --accent-2: #00d1ff;
+    --btn-primary: #3b82f6;
+    --btn-hover: #2563eb;
+    --border-color: #334155;
+    --status-off: #ef4444;
+    --status-on: #22c55e;
+    --status-pending: #f59e0b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header {
+    background-color: var(--card-bg);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.controls-global {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.switch-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+select {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    overflow: hidden;
+}
+
+.connection-config {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--status-off);
+    box-shadow: 0 0 5px var(--status-off);
+}
+
+.status-indicator.connected {
+    background-color: var(--status-on);
+    box-shadow: 0 0 5px var(--status-on);
+}
+
+.status-indicator.connecting {
+    background-color: var(--status-pending);
+    box-shadow: 0 0 5px var(--status-pending);
+}
+
+.form-group {
+    display: flex;
+    gap: 0.75rem;
+}
+
+input {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    flex: 1;
+}
+
+input[type="number"] {
+    max-width: 100px;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+}
+
+.primary-btn {
+    background-color: var(--btn-primary);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-dim);
+}
+
+.secondary-btn:hover {
+    background-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.log-container {
+    flex: 1;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-wrapper {
+    flex: 1;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+thead {
+    position: sticky;
+    top: 0;
+    background-color: #0f172a;
+    z-index: 10;
+}
+
+th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    padding: 0.5rem 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.875rem;
+    border-bottom: 1px solid #1e293b33;
+}
+
+.col-time { width: 220px; }
+.col-source { width: 150px; }
+
+.log-row-conn1 { color: var(--accent-1); }
+.log-row-conn2 { color: var(--accent-2); }
+
+.log-row-conn1:hover { background: #00ff880a; }
+.log-row-conn2:hover { background: #00d1ff0a; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-dim);
+}

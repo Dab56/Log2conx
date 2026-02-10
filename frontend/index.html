@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCP Log Viewer - Reverse Engineering Tool</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>TCP Log Viewer</h1>
+            <div class="controls-global">
+                <label class="switch-label">
+                    <span>Display Format:</span>
+                    <select id="format-toggle">
+                        <option value="ascii">ASCII</option>
+                        <option value="hex" selected>Hex</option>
+                    </select>
+                </label>
+                <button id="clear-btn" class="secondary-btn">Clear Log</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="connection-config">
+                <div class="card" id="card-conn1">
+                    <div class="card-header">
+                        <span class="status-indicator" id="status-conn1"></span>
+                        <h2>Connection 1</h2>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="host-conn1" placeholder="IP Address (e.g. 127.0.0.1)" value="127.0.0.1">
+                        <input type="number" id="port-conn1" placeholder="Port" value="9001">
+                        <button id="btn-conn1" class="primary-btn">Start</button>
+                    </div>
+                </div>
+
+                <div class="card" id="card-conn2">
+                    <div class="card-header">
+                        <span class="status-indicator" id="status-conn2"></span>
+                        <h2>Connection 2</h2>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="host-conn2" placeholder="IP Address (e.g. 127.0.0.1)" value="127.0.0.1">
+                        <input type="number" id="port-conn2" placeholder="Port" value="9002">
+                        <button id="btn-conn2" class="primary-btn">Start</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="log-container">
+                <div class="table-wrapper">
+                    <table id="log-table">
+                        <thead>
+                            <tr>
+                                <th class="col-time">Timestamp</th>
+                                <th class="col-source">Source</th>
+                                <th class="col-data">Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-body">
+                            <!-- Log rows will be appended here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
